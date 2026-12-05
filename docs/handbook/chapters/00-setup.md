@@ -51,14 +51,14 @@ The exact numbers differ; the Java version must start with 25.
 The engine, the shared amadeOS library and every game live in their own Git repositories. Clone them **next to each other** into one directory:
 
 ```bash
-mkdir -p ~/projects/amade && cd ~/projects/amade
+mkdir -p ~/projects/github.com/amadeos-eu && cd ~/projects/github.com/amadeos-eu
 git clone https://github.com/amadeos-eu/amade-commons.git
 git clone https://github.com/amadeos-eu/amade-game-engine.git
 git clone https://github.com/amadeos-eu/amade-mines-game.git
 ```
 
 ```text
-~/projects/amade/
+~/projects/github.com/amadeos-eu/
 ├── amade-commons/        shared library of all amadeOS programs: theme, start-up, texts
 ├── amade-game-engine/    the game engine, and this book in docs/handbook
 └── amade-mines-game/     the first game
