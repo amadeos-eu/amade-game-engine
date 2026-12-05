@@ -6,8 +6,9 @@
 #
 # Usage: docs/handbook/package-deb.sh VERSION OUTPUT_DIR
 #
-# Like the published handbook it includes code from the game repositories, which must be checked
-# out next to amade-game-engine. MkDocs comes from requirements.txt, installed into .venv here if
+# Like the published handbook it includes code from the game repositories, which are expected next to
+# amade-game-engine, as they are checked out. A game that is not checked out there (the release job of
+# build.yml) is fetched at the commit pinned in .github/workflows/handbook.yml, as the Pages build does. MkDocs comes from requirements.txt, installed into .venv here if
 # no complete mkdocs is on the PATH. Prints the path of the package as its last line.
 set -euo pipefail
 
@@ -29,6 +30,25 @@ if ! command -v mkdocs >/dev/null 2>&1 || ! python3 -c 'import material, pymdown
     "$handbook_dir/.venv/bin/pip" install --quiet -r "$handbook_dir/requirements.txt"
     mkdocs="$handbook_dir/.venv/bin/mkdocs"
 fi
+
+engine_dir="$(cd "$handbook_dir/../.." && pwd)"
+parent_dir="$(dirname "$engine_dir")"
+# Every repository handbook.yml checks out ("repository: amadeos-eu/<name>" followed by
+# "ref: ${{ env.<NAME>_COMMIT }}", the commit in the env block at the top) that is missing here.
+while read -r repo commit; do
+    [ -e "$parent_dir/$repo" ] && continue
+    echo "Fetching $repo at $commit into $parent_dir/$repo" >&2
+    git init --quiet "$parent_dir/$repo"
+    git -C "$parent_dir/$repo" remote add origin "https://github.com/amadeos-eu/$repo.git"
+    git -C "$parent_dir/$repo" fetch --quiet --depth 1 origin "$commit"
+    git -C "$parent_dir/$repo" checkout --quiet FETCH_HEAD
+done < <(awk '
+    /^  [A-Z_]+_COMMIT:/ { name = $1; sub(":", "", name); commit[name] = $2 }
+    /repository: amadeos-eu\// { repo = $2; sub("amadeos-eu/", "", repo) }
+    /ref: \$\{\{ env\.[A-Z_]+_COMMIT \}\}/ && repo != "" {
+        name = $0; sub(/.*env\./, "", name); sub(/ .*/, "", name)
+        print repo, commit[name]; repo = ""
+    }' "$engine_dir/.github/workflows/handbook.yml")
 
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
