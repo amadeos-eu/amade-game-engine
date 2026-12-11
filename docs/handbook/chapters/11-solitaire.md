@@ -323,4 +323,4 @@ What stays in the game? Cards, piles, the layout and the card painter. A second 
 
 ---
 
-With Solitaire, part I ends. Both games so far waited for the player. In part II the world starts moving by itself: in **Paddle**, a ball flies whether you press a key or not, and we build the game loop that keeps it moving.
+One more game waits for the player before part I ends: **Mahjong** solitaire, with tiles stacked in layers, and a deal that the computer builds backwards so that it can always be won.

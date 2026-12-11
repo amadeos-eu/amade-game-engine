@@ -71,6 +71,7 @@ nav:
   - "Part I: Games That Wait for You":
       - 10. Mines: 10-mines.md
       - 11. Solitaire: 11-solitaire.md
+      - 12. Mahjong: 12-mahjong.md
   - "Part II: Action":
       - 20. Paddle: 20-paddle.md
       - 21. Bricks: 21-bricks.md

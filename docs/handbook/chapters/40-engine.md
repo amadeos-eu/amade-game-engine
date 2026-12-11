@@ -141,6 +141,7 @@ The order in which the engine grew, and where each part is explained step by ste
 |---|---|---|
 | [10](10-mines.md#what-moved-into-the-engine) | Mines | `score` (`HighScores`, `Score`, `Ranking`, `PlayerName`), `swing.GameMenus`, `swing.HighScoreDialog`, `swing.GameTexts` |
 | [11](11-solitaire.md#step-11-what-moved-into-the-engine) | Solitaire | `undo.History`, `anim` (`Easing`, `Tween`), `swing.Animator`, `time.GameClock` |
+| [12](12-mahjong.md#step-10-what-moved-into-the-engine) | Mahjong | nothing new; uses the packages of chapters 10 and 11 |
 | [20](20-paddle.md#what-moved-into-the-engine) | Paddle | `loop` (`GameLoop`, `FixedStep`), `swing.GameCanvas`, `swing.FullScreen`, `input` (`KeyState`, `Keyboard`, `Controls`), `scene`, `audio` (`Sound`, `Mixer`) |
 | [21](21-bricks.md#what-moved-into-the-engine) | Bricks | `collision` (`Box`, `Sweep`), `sprite.Sprite`, `fx.Particles`, `loop.FrameTimes`, `swing.RenderMode`, `input.Mouse` |
 | [22](22-snake.md#what-moved-into-the-engine) | Snake | `loop.Ticker`, `random.SeededRandom`, `replay.Replay` |

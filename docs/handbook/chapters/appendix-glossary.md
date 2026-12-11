@@ -24,6 +24,8 @@ The words this book uses for the ideas of game programming, each with a short ex
 
 **Back buffer.** The hidden picture a frame is drawn into before it is shown on the screen, so the player never sees a half-drawn frame. [Paddle](20-paddle.md#step-2-drawing-actively), [appendix](appendix-java2d.md#buffers).
 
+**Backwards deal.** A starting position built by playing the game in reverse from its end: each step must leave the new pieces removable, so taking them away in the opposite order always wins. [Mahjong](12-mahjong.md#step-3-a-deal-that-can-always-be-won).
+
 **Ballistics.** How a thing flies once it has been fired or thrown: gravity pulls it down, the wind pushes it sideways, the air slows it. [Artillery](29-artillery.md#step-3-shells-in-the-air), [manual](44-movement.md#shells-in-flight-projectile-and-ballistics).
 
 **Bang-bang control.** Steering with switches that are only on or off: in each step a jet fires if that brings the speed nearer the wanted one. Switched often enough, the pushes average out to just what is needed. [Hover Cab](28-hover-cab.md#which-jets).
@@ -136,6 +138,8 @@ The words this book uses for the ideas of game programming, each with a short ex
 
 **Glow.** A part of a texture or a model that shines by itself and ignores the room's light and shadow: a lamp, a screen, a machine's eye. [Rivet](60-rivet.md#glow-and-fog), [manual](45-maps.md#seen-from-inside-gridmap-raycaster-and-lightmap).
 
+**Glyph outline.** The shape of a letter or character as a path of lines and curves, independent of any installed font; it scales without loss and fills in any colour. [Mahjong](12-mahjong.md#step-5-chinese-characters-without-a-font).
+
 ## H
 
 **Hard edges.** Scaling a picture without blending neighbouring pixels, so pixel art stays crisp instead of blurred. [Swarm](24-swarm.md#pixel-art-needs-hard-edges), [manual](42-sprites.md#pictures-sprite).
@@ -198,7 +202,7 @@ The words this book uses for the ideas of game programming, each with a short ex
 
 ## P
 
-**Painter's algorithm.** Drawing from far to near, so what is near is painted last and covers what lies behind it, with no test of what can be seen. The road of Cruise is drawn this way; a hilltop hides the road beyond by itself. [Cruise](61-cruise.md#step-2-the-projection).
+**Painter's algorithm.** Drawing from far to near, so what is near is painted last and covers what lies behind it, with no test of what can be seen. The road of Cruise is drawn this way; a hilltop hides the road beyond by itself. Mahjong paints its layers bottom up, and finds the tile under the mouse by walking the same order backwards. [Mahjong](12-mahjong.md#where-a-tile-lies), [Cruise](61-cruise.md#step-2-the-projection).
 
 **Parallax.** Background layers that scroll slower the further away they are, which gives a flat game depth. [Jump](27-jump.md#parallax), [manual](45-maps.md#depth-parallax).
 
