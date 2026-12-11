@@ -1,6 +1,6 @@
 # 20. Paddle
 
-Part I's games waited for you. Nothing in Mines or Solitaire happened until you clicked. **Paddle**, the classic ball game for two paddles, is different: the ball flies whether you press a key or not, and if you look away, you lose the point. This changes how the program works at its core. Instead of reacting to events, the game runs a **loop** that updates the world and draws it many times a second, on a thread of its own.
+Part I's games waited for you. Nothing in Mines, Solitaire or Mahjong happened until you clicked. **Paddle**, the classic ball game for two paddles, is different: the ball flies whether you press a key or not, and if you look away, you lose the point. This changes how the program works at its core. Instead of reacting to events, the game runs a **loop** that updates the world and draws it many times a second, on a thread of its own.
 
 <figure markdown>
 ![The title screen, where the computer plays itself](images/paddle/title.png){ width="400" }

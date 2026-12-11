@@ -19,6 +19,7 @@ env:
   # Full hashes: actions/checkout does not take short ones.
   MINES_COMMIT: f6e2311f742e34058532ac88447daafbda666c53
   SOLITAIRE_COMMIT: a66304918ac690a5b2a359fb9135e02006dc372f
+  MAHJONG_COMMIT: 3d7fc45b5bd143a68048135eb5bf035c0ffef8a7
   PADDLE_COMMIT: d46a718b81ba36c4d567766c50f300655b86cf9f
   BRICKS_COMMIT: 1519d96fa8f5caeee40fa8f7a5b034ae39e98b6e
   SNAKE_COMMIT: 17ae70ec4d546683ed5d2a3dbf712b2c17cd5f71
@@ -55,6 +56,11 @@ jobs:
           repository: amadeos-eu/amade-solitaire-game
           ref: ${{ env.SOLITAIRE_COMMIT }}
           path: amade-solitaire-game
+      - uses: actions/checkout@v7
+        with:
+          repository: amadeos-eu/amade-mahjong-game
+          ref: ${{ env.MAHJONG_COMMIT }}
+          path: amade-mahjong-game
       - uses: actions/checkout@v7
         with:
           repository: amadeos-eu/amade-paddle-game

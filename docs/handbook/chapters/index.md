@@ -1,6 +1,6 @@
 # amadeOS Game Developer's Handbook
 
-This book teaches you how to program games by building them: first a game of Mines, then Solitaire, and step by step action games, a tower defence and finally a small real-time strategy game. While the games grow, so does the engine underneath them, **amade-game-engine**. You will not only use an engine, you will see why each part of it exists, because you write the game that first needs it.
+This book teaches you how to program games by building them: first a game of Mines, then Solitaire and Mahjong, and step by step action games, a tower defence and finally a small real-time strategy game. While the games grow, so does the engine underneath them, **amade-game-engine**. You will not only use an engine, you will see why each part of it exists, because you write the game that first needs it.
 
 All games are real programs. They run on the [amadeOS](https://github.com/amadeos-eu/amadeos) desktop, follow its look and its colour themes, and they run on Windows and other Linux systems as well. The amadeOS image brings the first two, Mines and Solitaire; the others are a click away in Software, or all at once with `sudo apt install amadeos-games`. Every piece of code in this book is taken from those games. It compiles, it is tested, and you can check it out and change it.
 
@@ -46,7 +46,7 @@ Boxes point out things worth remembering:
 
 | Part | Games | You learn |
 |---|---|---|
-| I. Games that wait for you | Mines, Solitaire | Model and rules, drawing with Java2D, mouse input, Model-View-Presenter, high scores, drag and drop, animation, undo |
+| I. Games that wait for you | Mines, Solitaire, Mahjong | Model and rules, drawing with Java2D, mouse input, Model-View-Presenter, high scores, drag and drop, animation, undo, deals that can always be won |
 | II. Action | Paddle, Bricks, Snake, Rocks, Swarm, Maze, Blast, Jump, Hover Cab, Artillery | Game loop, keyboard, sprites, collision, sound, tile maps, AI, cameras, physics, speech synthesis, destructible ground, ballistics |
 | III. Strategy | Towers, Sands, Colony, Town | Mouse in world coordinates, pathfinding for many units, selection, fog of war, saving games, roads and goods, seasons, the isometric view, networks and services |
 | V. Stories | The Seal of the Templars | Painted rooms, walking round obstacles, hotspots and an inventory, the story as scripts, conversations, people drawn from a description, a test that plays the story |
