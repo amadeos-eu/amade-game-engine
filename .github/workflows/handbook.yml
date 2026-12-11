@@ -38,6 +38,7 @@ env:
   RIVET_COMMIT: ab5b01f3db2387549692877212963c1d6508006b
   PINBALL_COMMIT: 8fd0ce9eb0ca1f78159d40ebe8395b48c6a838b1
   CRUISE_COMMIT: 664ad62d262db6919d9318442c6e65b9975bea73
+  REEF_COMMIT: b110588ac27425b6a907f58c1fbae67ac3ee4d1c
 
 jobs:
   build:
@@ -151,6 +152,11 @@ jobs:
           repository: amadeos-eu/amade-cruise-game
           ref: ${{ env.CRUISE_COMMIT }}
           path: amade-cruise-game
+      - uses: actions/checkout@v7
+        with:
+          repository: amadeos-eu/amade-reef-game
+          ref: ${{ env.REEF_COMMIT }}
+          path: amade-reef-game
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'

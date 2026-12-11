@@ -106,6 +106,8 @@ nav:
       - 61. Cruise: 61-cruise.md
   - "Part VII: Tables and Real Physics":
       - 70. Pinball: 70-pinball.md
+  - "Part VIII: More Action":
+      - 80. Reef: 80-reef.md
   - Appendices:
       - Java2D and X11 Pitfalls: appendix-java2d.md
       - Glossary: appendix-glossary.md

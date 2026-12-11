@@ -49,6 +49,29 @@ The order of `Direction` is a rule of its own: when two ways are equally good, t
 
 `previousX()` and `previousY()` are the position before the last walk, for drawing between steps; over an edge, both move to the far side together.
 
+## Segments in a row: Chain
+
+*Package `tile` · introduced in [80. Reef](80-reef.md#step-2-a-chain-of-segments) · source: [`Chain`](https://github.com/amadeos-eu/amade-game-engine/blob/main/src/main/java/eu/amadeos/gameengine/tile/Chain.java)*
+
+**What it is for.** A line of segments on a grid that follow their head: the sea serpent of Reef, a worm, a train of wagons, a snake that glides instead of jumping. The head walks like a [`Walker`](#walking-corridors-walker), from centre to centre; every other segment walks into the cell of the segment in front of it, so the body never cuts a corner the head did not take. A chain can be **split** where it is hit: the segments in front go on, the ones behind become a chain of their own with a new head.
+
+**When to choose it.** For anything long that moves along a grid as one line. A single walker without a body is a `Walker`. A snake that moves in jumps, a cell per tick, needs no more than a queue of cells ([chapter 22](22-snake.md#step-1-cells-and-the-snake)).
+
+**How it works.** All segments share one `progress` between two centres, so `x(i)` and `y(i)` are the cell of segment `i` moved that part of the way to its target. `advance(distance, steering)` moves a distance in cells and asks a `Walker.Steering` at every centre the head reaches, with the way of its last step; the steering must not send the head back into its own neck. `split(i)` returns the front, the lost cell and the back; the back stands at its centres and heads where it was going, into the lost cell.
+
+```java title="amade-game-engine · tile/Chain.java"
+--8<-- "amade-game-engine/src/main/java/eu/amadeos/gameengine/tile/Chain.java:chain"
+```
+
+| Method | What it does |
+|---|---|
+| `Chain.line(head, towardsTail, length)` | A straight chain, e.g. a serpent whose body is still above the field |
+| `advance(distance, steering)` | Moves the head along, the body following; returns the distance moved |
+| `split(index)` | Cuts the chain at a lost segment: `Parts(front, lost, back)`, either part may be `null` |
+| `x(i)`, `y(i)`, `heading(i)` | Where segment `i` is drawn and which way it goes |
+| `cell(i)`, `target(i)`, `nearest(i)` | The cell it leaves, the cell it moves into, the nearer of the two |
+| `segmentNear(x, y, radius)` | The first segment within a distance, for a shot or a collision; -1 if none |
+
 ## The land a side owns: Territory
 
 *Package `tile` · introduced in [32. Colony](32-colony.md#the-border) · source: [`Territory`](https://github.com/amadeos-eu/amade-game-engine/blob/main/src/main/java/eu/amadeos/gameengine/tile/Territory.java)*
