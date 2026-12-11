@@ -54,6 +54,8 @@ The words this book uses for the ideas of game programming, each with a short ex
 
 **Cell.** One square of a tile map, given by its column and row. [Mines](10-mines.md#step-1-the-field-in-memory), [manual](45-maps.md#a-grid-of-tiles-tilemap-cell-and-direction).
 
+**Chain.** Segments on a grid that follow their head: each moves into the cell the one in front of it is leaving, so the body takes the head's way round every corner. Cut where it is hit, it becomes two chains, each with a head. [Reef](80-reef.md#step-2-a-chain-of-segments), [manual](45-maps.md#segments-in-a-row-chain).
+
 **Collision detection.** Finding out which things touch or overlap: boxes, circles, or anything near something else on a grid. [Paddle](20-paddle.md#swept-collision), [manual](44-movement.md#which-collision-test).
 
 **Compatible image.** An image in the screen's own pixel format, so copying it to the screen needs no conversion. [Bricks](21-bricks.md#fix-1-scale-once-then-copy), [appendix](appendix-java2d.md#drawing).

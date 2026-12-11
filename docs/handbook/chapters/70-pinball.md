@@ -500,3 +500,5 @@ What stays in the game: the table files and their reader, the Blender scene and 
 ---
 
 Pinball opens **Part VII**, *Tables and Real Physics*. The engine can now let a ball roll and bounce by the laws of motion, and show a flat world at a slant with its heights. What the next games in this part add to it will be told in their chapters, and, as always, in Part IV and the [glossary](appendix-glossary.md).
+
+**Part VIII**, *More Action*, goes back to the arcade: in **Reef**, a sea serpent of segments winds down through a coral reef, and every hit cuts it in two.

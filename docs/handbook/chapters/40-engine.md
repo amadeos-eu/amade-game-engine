@@ -88,6 +88,7 @@ A few rules hold for nearly every class. Knowing them makes the rest of the manu
 | Things whose behaviour changes while they live | `Entity`, `Entities` | [44](44-movement.md#entities-and-components) |
 | A level on a grid, written as text | `TileMap` | [45](45-maps.md#a-grid-of-tiles-tilemap-cell-and-direction) |
 | Walking corridors from tile centre to tile centre | `Walker` | [45](45-maps.md#walking-corridors-walker) |
+| A serpent, a worm, a train: segments that follow their head over a grid and split where hit | `Chain` | [45](45-maps.md#segments-in-a-row-chain) |
 | Land owned around buildings, a border that grows | `Territory` | [45](45-maps.md#the-land-a-side-owns-territory) |
 | Services that reach a circle, how strongly | `Coverage` | [45](45-maps.md#places-that-reach-a-circle-coverage) |
 | Power or water that flows from sources to loads | `SupplyGrid` | [45](45-maps.md#networks-that-carry-supplygrid) |
@@ -160,6 +161,7 @@ The order in which the engine grew, and where each part is explained step by ste
 | [60](60-rivet.md#what-moved-into-the-engine) | Rivet | `raycast` (`GridMap`, `Door`, `Texture`, `LightMap`, `Camera`, `Billboard`, `Views`, `Raycaster`, `Mover`, `Hitscan`), `raycast.model` (`Sdf`, `Model`, `Material`, `ModelRenderer`), `input.MouseLook` |
 | [61](61-cruise.md#what-moved-into-the-engine) | Cruise | `drive` (`Road`, `Segment`, `RoadBuilder`, `RoadCamera`, `RoadRenderer`, `RoadLook`, `RoadSprite`, `Wall`, `Scenery`, `Car`, `Driving`, `Traffic`, `Panorama`, `Noise`), `audio` (`Mixer.Bed`, `SampleStream`, the music's own volume), `swing` (`RenderMode.AUTO`, `AutoResolution`) |
 | [70](70-pinball.md#what-moved-into-the-engine) | Pinball | `pinball` (`Playfield`, `Ball`, `Segment`, `Disc`, `Flipper`, `Zone`, `Track`, `Material`, `Plunger`, `Tilt`, `Perspective`, `Relief`, `RampArt`, `ChromeBall`, `Lamps`, `DotMatrix`), the sides of `input.Keyboard` |
+| [80](80-reef.md#what-moved-into-the-engine) | Reef | `tile.Chain` |
 
 Many classes grew later, when another game needed a little more: `Camera` learned the mouse in Towers, `Mouse` the wheel in Town, `Keyboard` the two sides of Shift in Pinball, `Sprite` its opaque caches in Jump and Towers, `SeededRandom` to be saved in Sands. The sections of this part describe each class as it is now.
 
